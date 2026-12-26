@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Три продукта · Проверка экономики</title>
+    <style>
+      :root {
+        --ink: #152f33;
+        --muted: #4b6568;
+        --line: #c7d4d0;
+        --paper: #f6f7f3;
+        --accent: #006951;
+        --wash: #e0eee9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1120px, 93%);
+        margin: 0 auto;
+        padding: 24px 0 42px;
+      }
+      header,
+      .spread,
+      nav,
+      .metrics,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--ink);
+      }
+      small,
+      .cap,
+      .muted,
+      label,
+      footer {
+        color: var(--muted);
+      }
+      .cap,
+      header {
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1.55px;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(34px, 5vw, 62px)/1.07 Georgia,
+          serif;
+        letter-spacing: -0.03em;
+        margin: 28px 0 10px;
+      }
+      h2 {
+        font-size: 23px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p {
+        max-width: 84ch;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 24px 0 16px;
+        gap: 10px;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        cursor: pointer;
+        background: white;
+        padding: 8px 14px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      button:is(:hover, :focus-visible) {
+        border-color: var(--accent);
+      }
+      :focus-visible {
+        outline: 3px solid #e3a042;
+        outline-offset: 3px;
+      }
+      nav button {
+        text-align: left;
+        padding: 13px 15px;
+        display: grid;
+        gap: 2px;
+      }
+      nav b {
+        font-size: 19px;
+        letter-spacing: -0.4px;
+      }
+      nav span {
+        font-size: 13px;
+        font-weight: 400;
+      }
+      button[aria-pressed='true'] {
+        color: white;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      #market {
+        display: flex;
+        gap: 4px;
+      }
+      #market button {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+      .case,
+      .card {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 12px;
+        padding: 22px;
+      }
+      .case {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 26px;
+        border-top: 4px solid var(--accent);
+      }
+      .case h2 {
+        margin: 10px 0 8px;
+      }
+      .case p {
+        font-size: 15px;
+      }
+      .case aside {
+        background: var(--wash);
+        padding: 16px;
+        border-radius: 7px;
+        align-self: stretch;
+      }
+      .case aside .row {
+        padding: 7px 0;
+        gap: 3px 14px;
+        font-size: 14px;
+        align-items: baseline;
+      }
+      .case aside .row + .row {
+        border-top: 1px solid #152f3329;
+      }
+      .case aside strong {
+        color: var(--accent);
+        max-width: 63%;
+        text-align: right;
+      }
+      #fact {
+        font-size: 14px;
+        padding-top: 12px;
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .heading {
+        margin: 27px 0 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.03fr 1fr;
+        gap: 16px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 16px;
+        margin-top: 12px;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 550;
+      }
+      input {
+        width: 100%;
+        border: 1px solid #aebdb9;
+        border-radius: 6px;
+        background: #fcfdfc;
+        padding: 8px 10px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      input:invalid {
+        border-color: #a73024;
+      }
+      output {
+        display: block;
+      }
+      #net {
+        font-size: clamp(35px, 4vw, 48px);
+        line-height: 1.3;
+        font-weight: 680;
+        letter-spacing: -1.6px;
+      }
+      #net.negative,
+      #error {
+        color: #ac3220;
+      }
+      .metrics {
+        margin-top: 16px;
+      }
+      .metrics div {
+        display: grid;
+        gap: 3px;
+      }
+      .metrics b {
+        font-size: 22px;
+      }
+      .costline {
+        height: 13px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: var(--line);
+        display: flex;
+        margin: 14px 0;
+      }
+      .costline span {
+        transition: width 0.15s;
+      }
+      #costs .row {
+        font-size: 14px;
+        padding: 5px 0;
+        border-bottom: 1px solid #e4e9e7;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+      }
+      #interpret {
+        font-size: 14px;
+        padding: 14px;
+        background: var(--wash);
+        border-radius: 7px;
+        margin-top: 14px;
+      }
+      details {
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-weight: 650;
+      }
+      details .fields {
+        margin-bottom: 12px;
+      }
+      .hint {
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 23px;
+        padding-top: 14px;
+        font-size: 13px;
+      }
+      footer p {
+        max-width: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 820px) {
+        .case,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .case {
+          gap: 15px;
+        }
+        .card,
+        .case {
+          padding: 17px;
+        }
+        nav button {
+          padding: 10px 8px;
+        }
+        nav b {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 545px) {
+        main {
+          width: 92%;
+          padding-top: 16px;
+        }
+        .case aside strong {
+          max-width: 100%;
+          text-align: left;
+        }
+        .case aside .row {
+          display: grid;
+        }
+        nav {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+        nav button {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 8px 12px;
+        }
+        nav span {
+          text-align: right;
+          font-size: 12px;
+        }
+        nav b {
+          font-size: 16px;
+        }
+        header {
+          font-size: 10px;
+          letter-spacing: 1px;
+        }
+        .fields {
+          gap: 10px;
+        }
+        label {
+          min-width: 0;
+        }
+        #market {
+          width: 100%;
+        }
+        #market button {
+          flex: 1;
+        }
+        button {
+          font-size: 13px;
+        }
+        h1 {
+          font-size: 37px;
+        }
+        .heading {
+          margin-top: 22px;
+        }
+        .metrics b {
+          font-size: 20px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          width: 100%;
+        }
+        .actions {
+          display: none;
+        }
+        .case,
+        .card {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Исследование продуктов &nbsp; / &nbsp; 26.12.2026</span>
+        <div id="market" role="group" aria-label="Рынок расчёта">
+          <button data-market="0" aria-pressed="true">Россия · ₽</button
+          ><button data-market="1" aria-pressed="false">США · $</button>
+        </div>
+      </header>
+      <h1>Что окупится у клиента?</h1>
+      <p class="muted">
+        Сравните три сценария и подставьте свои данные. Цены пилота и объёмы работы — гипотезы. При
+        смене рынка или продукта загружаются исходные допущения.
+      </p>
+      <nav aria-label="Продукт">
+        <button data-product="0" aria-pressed="true">
+          <b>01 &nbsp; AmendPin</b><span>Тендеры</span></button
+        ><button data-product="1" aria-pressed="false">
+          <b>02 &nbsp; FolioGap</b><span>Бухгалтерия</span></button
+        ><button data-product="2" aria-pressed="false">
+          <b>03 &nbsp; DwellDraft</b><span>Перевозки</span>
+        </button>
+      </nav>
+      <section class="case" aria-label="Макет рабочего результата">
+        <div>
+          <div class="cap" id="tag"></div>
+          <h2 id="story"></h2>
+          <p id="desc"></p>
+          <p id="fact"></p>
+        </div>
+        <aside>
+          <h3 id="sheet"></h3>
+          <div id="sample"></div>
+        </aside>
+      </section>
+      <div class="spread heading">
+        <h2>Экономика одной подписки</h2>
+        <div class="actions">
+          <button id="stress">Модель ×5, поддержка ×2</button
+          ><button id="manual">Проверка по 30 мин</button><button id="reset">Сбросить</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="card">
+          <div class="spread">
+            <h3>Условия на месяц</h3>
+            <small id="quota"></small>
+          </div>
+          <div id="fields" class="fields"></div>
+          <details>
+            <summary>Затраты и тарифы модели</summary>
+            <div id="extra" class="fields"></div>
+            <p id="provider"></p>
+          </details>
+          <p class="hint muted">
+            Работу сотрудника клиента учитывайте в чистой экономии времени. В ручную проверку
+            включайте только труд вашей команды сверх поддержки.
+          </p>
+        </section>
+        <section class="card">
+          <div id="error" role="alert" hidden></div>
+          <output id="out" aria-live="polite">
+            <div class="cap">Остаток после прямых расходов</div>
+            <div id="net"></div>
+            <small id="margin"></small>
+            <div class="costline" id="bar" aria-hidden="true"></div>
+            <div id="costs"></div>
+            <div class="metrics">
+              <div><small>Порог для покупателя</small><b id="threshold"></b></div>
+              <div><small>Для покрытия фикс. затрат</small><b id="break"></b></div>
+            </div>
+            <p id="interpret"></p>
+          </output>
+        </section>
+      </div>
+      <details>
+        <summary>Как устроен расчёт</summary>
+        <p>
+          Прямые расходы складываются из токенов всех ролей, обработки файлов, поддержки, ручной
+          проверки, комиссии и резерва инфраструктуры. Расход на модель равен сумме произведений
+          тысяч токенов на их ставки за миллион, делённой на 1 000 и умноженной на число дел и
+          множитель цены. Полоса показывает доли в цене. При убытке она показывает структуру
+          расходов.
+        </p>
+        <p>
+          Порог для клиента равен цене × 60 / стоимость часа / количество дел. Число организаций для
+          покрытия фиксированных расходов округляется вверх. Маркетинг, отток, налоги и стоимость
+          привлечения не учтены. При объёме выше лимита расчёт показывает, что произойдёт при
+          сохранении прежней цены. Цены РФ и США заданы независимо. Никакие данные не отправляются.
+        </p>
+      </details>
+      <footer>
+        <p>
+          Для выхода за пределы США и РФ сравните
+          <a href="https://ted.europa.eu/en/notice/-/detail/801589-2025">версию 03</a> и
+          <a href="https://ted.europa.eu/en/notice/-/detail/27577-2026">версию 04</a> ирландской
+          закупки. В двух лотах срок переместился с 16 января 2026 года, 17:00 UTC, на 23 января,
+          12:00 UTC.
+        </p>
+        <span>Рабочие макеты и калькулятор · локальный файл</span
+        ><a href="https://github.com/totoro-one/mnlith/tree/main/docs/startup-research"
+          >Исследование и источники ↗</a
+        >
+      </footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id)
+      const concepts = [
+        [
+          [
+            'Сверка ТЗ',
+            'Какие строки заявки устарели?',
+            'Тендерное бюро получает список расхождений с адресами ячеек. Специалист сверяет паспорт товара и сам исправляет ответ.',
+            'Почти 239 тыс. МСП заключили договоры по 223-ФЗ с крупнейшими заказчиками в 2025 году.',
+            'Корпорация МСП',
+            'https://corpmsp.ru/about/press/news/novosti-korporatsii/v-2025-godu-obem-goszakupok-u-malogo-i-srednego-biznesa-po-223-fz-prevysil-9-5-trln-rubley/',
+            'Позиция 17 → 18 · условный пример',
+            [
+              ['Первая редакция', 'Гарантия от 12 мес.'],
+              ['Новая редакция', 'Гарантия от 24 мес.'],
+              ['Предложение · F21', '12 мес.'],
+              ['Решение', 'Перепроверить товар']
+            ]
+          ],
+          [
+            'Где первичка',
+            'Что действительно нужно запросить?',
+            'Бухгалтер сверяет выгрузку из 1С, документы ЭДО и платежи. В письмо попадают только одобренные вопросы.',
+            'ФНС допускает сочетание УПД 5.03, неформализованных электронных и бумажных документов.',
+            'ФНС',
+            'https://www.nalog.gov.ru/rn77/news/activities_fts/16543959/',
+            'Сверка месяца · условный пример',
+            [
+              ['Платёж 01', 'Есть УПД, проверить 1С'],
+              ['Платёж 02', 'Аванс до срока'],
+              ['Платёж 03', 'Две возможные пары'],
+              ['Действие', 'Уточнить третью строку']
+            ]
+          ],
+          [
+            'Рейс к оплате',
+            'Почему рейс ещё не закрыт?',
+            'Расчётный отдел сопоставляет договор, статусы электронной накладной и подтверждения времени. Отдельно видны причины возврата документов.',
+            'Свыше 39 млн документов прошло через ГИС ЭПД за первый месяц обязательного режима.',
+            'Минтранс',
+            'https://mintrans.gov.ru/press-center/news/13023',
+            'Документы рейса · условный пример',
+            [
+              ['Заказ-заявка', 'Найдена'],
+              ['Статус ЭТрН', 'Требует проверки'],
+              ['Время выезда', 'Отметки нет в выгрузке'],
+              ['Действие', 'Уточнить у диспетчера']
+            ]
+          ]
+        ],
+        [
+          [
+            'AmendPin',
+            'Что исправила поправка A0003?',
+            'Консультант видит, где условия изменились и какие разделы ответа стоит перечитать. Здесь разобран реальный документ USTDA.',
+            'Составлено вручную по ответам на вопросы 12–14.',
+            'Источник, стр. 2',
+            'https://sam.gov/api/prod/opps/v3/opportunities/resources/files/729241e09f534587ac761cb38135ac9e/download',
+            'USTDA · 1131PL26R0058',
+            [
+              ['Project Reports', 'Не более восьми'],
+              ['Регион', 'Европа и Евразия'],
+              ['MENA', 'Исключён'],
+              ['Public Market Report', 'Не требуется']
+            ]
+          ],
+          [
+            'FolioGap',
+            'Как избежать повторного запроса?',
+            'При одинаковой сумме двух платежей одного чека недостаточно. Программа показывает спорную пару бухгалтеру до отправки письма.',
+            '28% участников опроса 261 специалиста в США и Канаде ведут закрытие месяца в ручных таблицах.',
+            'Financial Cents',
+            'https://financial-cents.com/resources/guides/2026-bookkeeping-firm-tech-stack-report/',
+            'Сверка папки · условный пример',
+            [
+              ['Платежи', '2 × $84'],
+              ['Подтверждения', '1 чек на $84'],
+              ['Статус', 'Неоднозначная пара'],
+              ['Черновик письма', 'Ждёт решения']
+            ]
+          ],
+          [
+            'DwellDraft',
+            'Можно ли выставить доплату?',
+            'Окно занято пять часов. Часть времени подлежит оплате при соблюдении условий брокера. Сначала нужно проверить документы.',
+            'Условия Uber Freight действуют только для подходящих рейсов. Оценка не означает получение денег.',
+            'Правила брокера',
+            'https://help.uber.com/en/freight/carrier/article/what-is-uber-freight%E2%80%99s-accessorial-policy-for-carriers?nodeId=993f6166-3606-40af-bdbd-ab27905c0567',
+            'Остановка · условный пример',
+            [
+              ['Назначено / выезд', '09:00 → 14:00'],
+              ['Начало оплаты', '11:00'],
+              ['Предварительно', '3 ч × $40 = $120'],
+              ['Проверить', 'Геоданные и накладную']
+            ]
+          ]
+        ]
+      ]
+      let market = 0,
+        product = 0,
+        limit = 6
+      const fields = [
+        ['price', 'Тариф за месяц, @'],
+        ['n', 'Дел за месяц'],
+        ['hour', 'Час клиента, @'],
+        ['saved', 'Экономия на дело, мин'],
+        ['manualTime', 'Проверка у нас, мин/дело'],
+        ['support', 'Поддержка, мин/мес.'],
+        ['mult', 'Множитель цены модели'],
+        ['fixed', 'Фикс. затраты в месяц, @'],
+        ['incoming', 'Вход, тыс. токенов на дело'],
+        ['outgoing', 'Выход, тыс. токенов на дело'],
+        ['inRate', 'За 1 млн входных, @'],
+        ['outRate', 'За 1 млн выходных, @'],
+        ['fileCost', 'Файлы на дело, @'],
+        ['infra', 'Инфраструктура на подписку, @'],
+        ['fee', 'Платёжные расходы, %'],
+        ['wage', 'Час нашей команды, @']
+      ]
+      const count = (n) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 })
+      const money = (n) =>
+        n.toLocaleString('ru-RU', {
+          style: 'currency',
+          currency: market ? 'USD' : 'RUB',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })
+      function reset() {
+        const ru = market === 0
+        const [price, n, hour, saved, fileCost] = [
+          [
+            [2490, 6, 1200, 35, 15],
+            [1990, 15, 900, 15, 6],
+            [2990, 40, 900, 10, 3]
+          ],
+          [
+            [149, 6, 50, 45, 0.5],
+            [79, 15, 35, 15, 0.15],
+            [99, 40, 30, 10, 0.1]
+          ]
+        ][market][product]
+        limit = n
+        const values = [
+          price,
+          n,
+          hour,
+          saved,
+          0,
+          product === 2 ? 45 : 30,
+          1,
+          ru ? 150000 : 3000,
+          [250, 45, 12][product],
+          [20, 3, 1][product],
+          ru ? 73.0292 : 1,
+          ru ? 176.3876 : 5,
+          fileCost,
+          ru ? 300 : 8,
+          3,
+          ru ? 1000 : 30
+        ]
+        const [tag, story, desc, fact, src, url, title, rows] = concepts[market][product]
+        document.documentElement.style.setProperty(
+          '--accent',
+          ['#006951', '#67438b', '#91401c'][product]
+        )
+        document.documentElement.style.setProperty(
+          '--wash',
+          ['#e0eee9', '#f1eaf8', '#f8ebe2'][product]
+        )
+        byId('tag').textContent = tag + ' · ' + (ru ? 'Россия' : 'США')
+        byId('story').textContent = story
+        byId('desc').textContent = desc
+        byId('fact').innerHTML = fact + ' <a href="' + url + '">' + src + ' ↗</a>'
+        byId('sheet').textContent = title
+        byId('sample').innerHTML = rows
+          .map(
+            ([k, v]) => '<div class="row"><span>' + k + '</span><strong>' + v + '</strong></div>'
+          )
+          .join('')
+        byId('quota').textContent = 'Лимит тарифа · ' + n
+        byId('fields').replaceChildren()
+        byId('extra').replaceChildren()
+        fields.forEach(([id, label], i) => {
+          const line = document.createElement('label')
+          line.textContent = label.replace('@', ru ? '₽' : '$')
+          const input = document.createElement('input')
+          input.id = id
+          input.type = 'number'
+          input.required = true
+          input.step = id === 'n' ? '1' : 'any'
+          input.min = id === 'n' ? '1' : ['hour', 'price'].includes(id) ? '0.01' : '0'
+          input.max = id === 'fee' ? '100' : '1000000000'
+          input.value = values[i]
+          input.addEventListener('input', update)
+          line.append(input)
+          byId(i < 8 ? 'fields' : 'extra').append(line)
+        })
+        byId('provider').innerHTML = ru
+          ? '<a href="https://cloud.ru/documents/tariffs/evolution/foundation-models">Cloud.ru · GigaChat 3 Pro</a>, за миллион токенов с НДС.'
+          : '<a href="https://claude.com/pricing#api">Anthropic · Haiku 4.5</a>, пример по тарифу Legacy models.'
+        document
+          .querySelectorAll('[data-market]')
+          .forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.market === market)))
+        document
+          .querySelectorAll('[data-product]')
+          .forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.product === product)))
+        update()
+      }
+      function update() {
+        const invalid = fields.some(([id]) => !byId(id).validity.valid)
+        byId('error').hidden = !invalid
+        byId('out').hidden = invalid
+        if (invalid) {
+          byId('error').textContent =
+            'Проверьте поля, в том числе в разделе затрат. Число дел должно быть целым и положительным, тариф и стоимость часа клиента больше нуля. Допустимая комиссия от 0 до 100%.'
+          return
+        }
+        const [
+          price,
+          n,
+          hour,
+          saved,
+          manual,
+          support,
+          mult,
+          fixed,
+          incoming,
+          outgoing,
+          inRate,
+          outRate,
+          fileCost,
+          infra,
+          fee,
+          wage
+        ] = fields.map(([id]) => byId(id).valueAsNumber)
+        const ai = ((incoming * inRate + outgoing * outRate) * mult * n) / 1000
+        const costs = [
+          ['Модели', ai, '#7d72ac'],
+          ['Обработка файлов', fileCost * n, '#d99641'],
+          ['Поддержка и проверка', ((manual * n + support) * wage) / 60, '#4c82a1'],
+          ['Инфраструктура и платежи', infra + (price * fee) / 100, '#92a7a4']
+        ]
+        const sum = costs.reduce((a, b) => a + b[1], 0),
+          net = price - sum
+        byId('net').textContent = money(net)
+        byId('net').classList.toggle('negative', net < 0)
+        byId('margin').textContent =
+          count((net / price) * 100) + '% тарифа · до постоянных затрат и продаж'
+        byId('bar').innerHTML = [...costs, ['Остаток', Math.max(net, 0), 'var(--accent)']]
+          .map(
+            ([, value, color]) =>
+              '<span style="width:' +
+              (value / Math.max(price, sum)) * 100 +
+              '%;background:' +
+              color +
+              '"></span>'
+          )
+          .join('')
+        byId('costs').innerHTML = costs
+          .map(
+            ([k, value, c]) =>
+              '<div class="row"><span class="legend"><i style="background:' +
+              c +
+              '"></i>' +
+              k +
+              '</span><b>' +
+              money(value) +
+              '</b></div>'
+          )
+          .join('')
+        byId('threshold').textContent = count((price * 60) / hour / n) + ' мин/дело'
+        byId('break').textContent =
+          fixed === 0 ? '0' : net > 0 ? count(Math.ceil(fixed / net)) + ' орг.' : 'Не покрыть'
+        const gain = (hour * saved * n) / 60 - price
+        byId('interpret').textContent =
+          'Клиенту нужно экономить ' +
+          count((price * 60) / hour) +
+          ' мин за месяц. При заданной экономии разница после оплаты подписки составит ' +
+          money(gain) +
+          '.' +
+          (n > limit ? ' Лимит превышен. Здесь показаны затраты без доплаты за превышение.' : '') +
+          (net <= 0 ? ' У тарифа нет положительного остатка.' : '')
+      }
+      document.querySelectorAll('[data-market]').forEach((x) =>
+        x.addEventListener('click', () => {
+          if (market !== +x.dataset.market) {
+            market = +x.dataset.market
+            reset()
+          }
+        })
+      )
+      document.querySelectorAll('[data-product]').forEach((x) =>
+        x.addEventListener('click', () => {
+          if (product !== +x.dataset.product) {
+            product = +x.dataset.product
+            reset()
+          }
+        })
+      )
+      byId('reset').onclick = reset
+      byId('stress').onclick = () => {
+        byId('mult').value = 5
+        byId('support').value = product === 2 ? 90 : 60
+        update()
+      }
+      byId('manual').onclick = () => {
+        byId('manualTime').value = 30
+        update()
+      }
+      reset()
+    </script>
+  </body>
+</html>
