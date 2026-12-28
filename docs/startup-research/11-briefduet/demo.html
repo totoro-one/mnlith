@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>BriefDuet · A visual check for creative briefs</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('assets/manrope-latin-wght-normal.woff2') format('woff2');
+        unicode-range: U+0000-03FF, U+1E00-FFFF;
+      }
+      @font-face {
+        font-family: Manrope;
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('assets/manrope-cyrillic-wght-normal.woff2') format('woff2');
+        unicode-range: U+0400-052F;
+      }
+      @font-face {
+        font-family: Lora;
+        font-style: italic;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('assets/lora-latin-wght-italic.woff2') format('woff2');
+        unicode-range: U+0000-03FF, U+1E00-FFFF;
+      }
+      @font-face {
+        font-family: Lora;
+        font-style: italic;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('assets/lora-cyrillic-wght-italic.woff2') format('woff2');
+        unicode-range: U+0400-052F;
+      }
+      @font-face {
+        font-family: Anton;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('assets/anton-latin-400-normal.woff2') format('woff2');
+        unicode-range: U+0000-03FF, U+1E00-FFFF;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #faf9f5;
+        --ink: #1b1922;
+        --violet: #683cf5;
+        --faint: #6c6873;
+        --line: #dedcd6;
+        --paper: #fff;
+        --pink: #ffc6df;
+        --a: #ebe5fd;
+        --b: #c9f3a6;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          550 16px/1.5 Manrope,
+          Arial,
+          sans-serif;
+        letter-spacing: -0.022em;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      svg,
+      img {
+        display: block;
+        flex-shrink: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-align: left;
+        border: 0;
+        background: none;
+        padding: 0;
+        gap: 9px;
+        font-weight: 700;
+        transition:
+          background 0.18s,
+          color 0.18s,
+          transform 0.18s;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #9169ff;
+        outline-offset: 4px;
+      }
+      button:disabled {
+        opacity: 0.39;
+        cursor: default;
+      }
+      button:not(:disabled):active {
+        transform: scale(0.98);
+      }
+      .row,
+      .split,
+      nav,
+      header,
+      .logo,
+      .levels,
+      .sides {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .split,
+      header {
+        justify-content: space-between;
+      }
+      header,
+      main {
+        width: min(89%, 1360px);
+        margin: 0 auto;
+      }
+      header {
+        height: 92px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: 825;
+        letter-spacing: -0.064em;
+        gap: 8px;
+      }
+      .logo svg {
+        width: 41px;
+      }
+      nav {
+        gap: 34px;
+        font-size: 14px;
+      }
+      nav button:hover,
+      .txtbtn:hover {
+        color: var(--violet);
+      }
+      .btn {
+        background: var(--ink);
+        color: white;
+        display: inline-flex;
+        min-height: 49px;
+        border-radius: 999px;
+        padding: 12px 22px;
+        white-space: nowrap;
+        font-size: 15px;
+        gap: 14px;
+        font-weight: 680;
+      }
+      .btn.light {
+        background: white;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .btn.light:not(:disabled):hover {
+        background: var(--a);
+        color: #5032bb;
+      }
+      .btn.hot {
+        background: var(--violet);
+      }
+      .btn:not(.light):not(:disabled):hover {
+        background: #4620d5;
+        color: #fff;
+      }
+      .btn.sm {
+        min-height: 42px;
+        font-size: 14px;
+        padding: 10px 18px;
+        gap: 12px;
+      }
+      .btn.big {
+        padding: 16px 27px;
+        gap: 16px;
+        min-height: 58px;
+        font-size: 17px;
+      }
+      .btn.big svg {
+        width: 21px;
+        height: 21px;
+      }
+      .lang {
+        font-size: 14px;
+        gap: 6px;
+        padding: 8px;
+      }
+      .stamp {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font: 700 12px Manrope;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .stamp svg {
+        width: 17px;
+        height: 17px;
+      }
+      .purple {
+        color: var(--violet);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 43% 57%;
+        align-items: center;
+        min-height: clamp(580px, 46.4vw, 704px);
+        padding: 20px 0;
+      }
+      .hero h1 {
+        font-size: clamp(72px, 7.05vw, 111px);
+        line-height: 0.995;
+        font-weight: 730;
+        letter-spacing: -0.082em;
+        margin: 24px 0 32px;
+      }
+      .hero h1 em {
+        font:
+          italic 550 1.02em/1.04 Lora,
+          serif;
+        letter-spacing: -0.073em;
+        color: var(--violet);
+        white-space: nowrap;
+      }
+      .hero p {
+        color: #56515f;
+        font-size: 19px;
+        line-height: 1.55;
+        max-width: 445px;
+        letter-spacing: -0.023em;
+        font-weight: 510;
+      }
+      .hero .actions {
+        margin-top: 33px;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      .txtbtn {
+        font-size: 15px;
+        gap: 8px;
+      }
+      .deck {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1.21;
+        isolation: isolate;
+      }
+      .deck .pack {
+        position: absolute;
+        width: 51%;
+        box-shadow:
+          0 23px 34px -11px #3d21523b,
+          0 1px 7px #2c19602b;
+        overflow: hidden;
+        border-radius: 11px;
+        transition: transform 0.3s;
+      }
+      .deck .pack:first-child {
+        left: 6.5%;
+        top: 9%;
+        transform: rotate(-10deg);
+      }
+      .deck .pack:nth-child(2) {
+        left: 46%;
+        top: 14%;
+        transform: rotate(10deg);
+      }
+      .deck .pack:hover {
+        z-index: 2;
+        transform: rotate(-2deg) translateY(-8px);
+      }
+      .deck .sticker {
+        position: absolute;
+        background: #d8ff70;
+        color: #201d21;
+        width: 15%;
+        aspect-ratio: 1;
+        left: 41%;
+        top: 38%;
+        clip-path: polygon(var(--teeth));
+        display: grid;
+        place-items: center;
+        font: italic 680 clamp(26px, 3vw, 45px) Lora;
+        transform: rotate(-10deg);
+        letter-spacing: -0.06em;
+        pointer-events: none;
+      }
+      .sketch {
+        position: absolute;
+        right: 9%;
+        top: 0;
+        width: 17%;
+        transform: rotate(2deg);
+      }
+      .deck .swish {
+        position: absolute;
+        bottom: 3%;
+        left: 10%;
+        width: 17%;
+      }
+      .poster {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        width: 100%;
+        aspect-ratio: 4/5;
+        container-type: inline-size;
+        background: #f9d3e1;
+        color: #281d30;
+        user-select: none;
+      }
+      .poster.night {
+        background: #4225b6;
+        color: #fff8ee;
+      }
+      .poster .ring {
+        position: absolute;
+        width: 119%;
+        aspect-ratio: 1;
+        left: -9%;
+        top: 33%;
+        z-index: -3;
+        opacity: 0.26;
+      }
+      .poster .ptop,
+      .poster .pbot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: absolute;
+        left: 6.4%;
+        right: 6.4%;
+        font-size: 2.5cqw;
+        font-weight: 680;
+        letter-spacing: 0.055em;
+        z-index: 3;
+      }
+      .ptop {
+        top: 4.4%;
+      }
+      .ptop strong {
+        font-size: 4.5cqw;
+        line-height: 1;
+        letter-spacing: -0.075em;
+        font-weight: 810;
+        display: flex;
+        align-items: center;
+        gap: 1.4cqw;
+      }
+      .ptop strong svg {
+        width: 5.5cqw;
+      }
+      .pbot {
+        bottom: 4%;
+      }
+      .print-title {
+        position: absolute;
+        top: 11%;
+        left: 1%;
+        width: 98%;
+        text-align: center;
+        white-space: nowrap;
+        line-height: 1;
+        letter-spacing: -0.09em;
+        font-family: Lora, serif;
+        font-size: 24cqw;
+        font-style: italic;
+        font-weight: 500;
+      }
+      .strong .print-title {
+        font:
+          400 26cqw/1.17 Anton,
+          sans-serif;
+        letter-spacing: -0.055em;
+        text-transform: uppercase;
+        transform: scaleX(1.05);
+      }
+      .poster img {
+        position: absolute;
+        object-fit: contain;
+        width: 80%;
+        height: 64%;
+        top: 28.5%;
+        left: 10%;
+        filter: drop-shadow(2.5cqw 5.7cqw 4cqw #34112742);
+        transform: rotate(-18deg);
+        z-index: 1;
+      }
+      .poster.close img {
+        transform: rotate(-18deg) scale(1.38);
+        top: 34%;
+      }
+      .poster .pbot .barcode {
+        width: 15cqw;
+        height: 4.4cqw;
+        background: repeating-linear-gradient(
+          90deg,
+          currentColor 0 0.45cqw,
+          transparent 0.45cqw 0.95cqw,
+          currentColor 0.95cqw 1.27cqw,
+          transparent 1.27cqw 1.57cqw,
+          currentColor 1.57cqw 2.71cqw,
+          transparent 2.71cqw 3.5cqw
+        );
+      }
+      .steps {
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5%;
+        padding: 32px 0 40px;
+      }
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 17px;
+      }
+      .step h3 {
+        font-size: 18px;
+        letter-spacing: -0.04em;
+        margin-bottom: 5px;
+      }
+      .step p,
+      .soft {
+        font-size: 14px;
+        color: var(--faint);
+        font-weight: 520;
+        line-height: 1.6;
+      }
+      .step .ico {
+        width: 48px;
+        height: 48px;
+        background: var(--a);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border-radius: 15px;
+      }
+      .step svg {
+        width: 24px;
+        height: 24px;
+      }
+      .step:nth-child(2) .ico {
+        background: #ffdeeb;
+      }
+      .step:last-child .ico {
+        background: #e1f5ba;
+      }
+      html[lang='ru'] .hero h1 {
+        font-size: clamp(55px, 5.9vw, 91px);
+      }
+      .project {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .project svg {
+        width: 20px;
+      }
+      .project span {
+        color: #b8b4c2;
+      }
+      .game,
+      .reveal,
+      .finish {
+        max-width: 1200px;
+        margin: auto;
+      }
+      .game {
+        max-width: 1080px;
+      }
+      .progress {
+        margin: 26px 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .progress .row {
+        gap: 8px;
+      }
+      .avatar,
+      .key,
+      .round,
+      .levels b,
+      .pass {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        aspect-ratio: 1;
+        flex-shrink: 0;
+        background: var(--a);
+        color: #592dc1;
+        font-size: 13px;
+        font-weight: 760;
+        border-radius: 100%;
+      }
+      .who1 {
+        background: #ffdfec;
+        color: #9b345f;
+      }
+      .levels {
+        gap: 34px;
+        color: #8d8992;
+      }
+      .levels span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .levels b {
+        background: #efede8;
+        color: #7d7982;
+        width: 30px;
+        font-size: 12px;
+      }
+      .levels .selected {
+        color: var(--violet);
+      }
+      .levels .selected b {
+        background: var(--violet);
+        color: white;
+      }
+      .levels .complete b {
+        background: var(--b);
+        color: #2b4b17;
+      }
+      main h1 {
+        font-size: clamp(42px, 4.25vw, 68px);
+        font-weight: 710;
+        letter-spacing: -0.065em;
+        line-height: 1.08;
+      }
+      main h1 em {
+        color: var(--violet);
+        font: italic 540 1em Lora;
+        letter-spacing: -0.05em;
+      }
+      .game h1 {
+        text-align: center;
+        font-size: clamp(32px, 3.4vw, 54px);
+        margin: 24px 0 30px;
+      }
+      .sides {
+        justify-content: center;
+        gap: 28px;
+      }
+      .option {
+        display: block;
+        padding: 10px;
+        width: min(46%, 47.5vh, 412px);
+        border: 1px solid var(--line);
+        border-radius: 21px;
+        background: white;
+        box-shadow: 0 7px 12px #29212e08;
+        overflow: hidden;
+      }
+      .option .poster {
+        border-radius: 12px;
+      }
+      .option .split {
+        margin: 13px 9px 4px;
+        font-size: 18px;
+      }
+      .key {
+        background: #f2f1ed;
+        border-radius: 9px;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .round {
+        border: 1px solid var(--line);
+        color: #241c34;
+        background: white;
+        width: 36px;
+      }
+      .option:hover {
+        outline: 2px solid var(--violet);
+      }
+      .option:hover .round {
+        background: var(--violet);
+        color: white;
+      }
+      .controls {
+        max-width: min(92%, calc(95vh + 28px), 852px);
+        margin: 24px auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .controls .txtbtn {
+        color: var(--faint);
+        width: max-content;
+        font-size: 14px;
+      }
+      .controls .txtbtn:hover {
+        color: var(--violet);
+      }
+      .controls span:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .handoff {
+        text-align: center;
+        max-width: 530px;
+        margin: 13vh auto;
+      }
+      .handoff p,
+      .finish p,
+      .headline p {
+        font-size: 17px;
+        color: #5f5966;
+        font-weight: 530;
+        line-height: 1.6;
+      }
+      .handoff p {
+        margin: 23px 10px 28px;
+      }
+      .pass {
+        display: grid;
+        width: 84px;
+        margin: 0 auto 25px;
+      }
+      .pass svg {
+        width: 36px;
+        height: 36px;
+      }
+      .reveal {
+        padding: 47px 0 25px;
+      }
+      .headline {
+        align-items: flex-end;
+        margin-bottom: 36px;
+      }
+      .headline p {
+        max-width: 375px;
+        margin-bottom: 6px;
+      }
+      .headline h1 {
+        margin-top: 9px;
+      }
+      .matrix {
+        display: grid;
+        grid-template-columns: 55% 1fr;
+        gap: 3.6%;
+        align-items: start;
+      }
+      .hands {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+      }
+      .hand .poster,
+      .art .poster,
+      .missing {
+        border-radius: 13px;
+      }
+      .missing {
+        aspect-ratio: 4/5;
+        text-align: center;
+        background: var(--a);
+        display: grid;
+        place-items: center;
+        padding: 22px;
+      }
+      .missing svg {
+        margin: auto;
+      }
+      .hand .row {
+        margin-top: 17px;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 680;
+      }
+      .notice {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #716c78;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 24px 0 0;
+      }
+      .notice svg {
+        width: 16px;
+      }
+      .decision {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 4px 26px 23px;
+        border-radius: 20px;
+        box-shadow: 0 5px 17px #33243e06;
+      }
+      .voteRow {
+        padding: 18px 0;
+        border-bottom: 1px solid #e9e7e3;
+      }
+      .voteRow h3 {
+        font-size: 17px;
+      }
+      .votes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 13px;
+      }
+      .vote {
+        display: flex;
+        justify-content: flex-start;
+        padding: 11px 10px;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 625;
+      }
+      .vote:disabled {
+        color: var(--ink);
+        background: #f8f7f5;
+        opacity: 1;
+        border-color: transparent;
+      }
+      .vote:not(:disabled):hover,
+      .vote.chosen {
+        border-color: var(--violet);
+        background: #f3eeff;
+      }
+      .vote svg {
+        width: 16px;
+        margin-left: auto;
+        color: var(--violet);
+      }
+      .vote .avatar {
+        width: 24px;
+        font-size: 11px;
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .pill svg {
+        width: 14px;
+        height: 14px;
+      }
+      .good {
+        background: #e3f5d6;
+        color: #356328;
+      }
+      .debate {
+        color: #994123;
+        background: #ffebdc;
+      }
+      .decisionFooter {
+        padding-top: 18px;
+      }
+      .decisionFooter .btn {
+        margin-top: 13px;
+        width: 100%;
+      }
+      .retry {
+        padding: 10px 0;
+        font-size: 14px;
+      }
+      .finish {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        align-items: center;
+        gap: 9%;
+        max-width: 1090px;
+        margin: 64px auto;
+      }
+      .art {
+        transform: rotate(-4deg);
+        box-shadow: 0 16px 22px #1d113131;
+        border-radius: 13px;
+      }
+      .finish h1 {
+        font-size: clamp(47px, 5vw, 81px);
+        margin: 20px 0 24px;
+      }
+      .outputlist {
+        margin: 26px 0 30px;
+      }
+      .outputlist .split {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .outputlist .split:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .outputlist span {
+        color: var(--faint);
+      }
+      .endactions {
+        flex-wrap: wrap;
+      }
+      dialog {
+        border: none;
+        padding: 32px 34px;
+        width: min(520px, 93vw);
+        border-radius: 23px;
+        background: var(--bg);
+        color: var(--ink);
+        box-shadow: 0 22px 70px #14131d42;
+      }
+      dialog::backdrop {
+        background: #221a36a3;
+        backdrop-filter: blur(4px);
+      }
+      dialog h2 {
+        font-size: 27px;
+        letter-spacing: -0.046em;
+      }
+      dialog p {
+        margin: 17px 0 25px;
+        font-size: 15px;
+        color: #665f71;
+      }
+      dialog label {
+        display: block;
+        margin: 14px 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      dialog input {
+        display: block;
+        margin-top: 6px;
+        border-radius: 9px;
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        width: 100%;
+        background: white;
+        font-weight: 520;
+      }
+      dialog .split .txtbtn {
+        height: 32px;
+        width: 32px;
+      }
+      dialog .btn {
+        width: 100%;
+        margin-top: 8px;
+      }
+      dialog .soft {
+        margin: 9px 0 16px;
+        font-size: 13px;
+      }
+      #err {
+        font-size: 13px;
+        color: #9a3910;
+      }
+      @media (max-width: 1120px) {
+        .hero {
+          grid-template-columns: 47% 53%;
+          min-height: 538px;
+        }
+        .hero h1 {
+          font-size: 6.9vw;
+        }
+        .hero p {
+          font-size: 17px;
+          max-width: 355px;
+        }
+        .hero .actions {
+          gap: 15px;
+        }
+        .btn.big {
+          font-size: 15px;
+          padding: 14px 20px;
+        }
+        .matrix {
+          grid-template-columns: 49% 1fr;
+          gap: 3%;
+        }
+        .decision {
+          padding-inline: 16px;
+        }
+        .votes .vote {
+          font-size: 13px;
+        }
+        .steps {
+          gap: 2%;
+        }
+        .step {
+          gap: 10px;
+        }
+        .headline p {
+          max-width: 300px;
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 900px) {
+        header,
+        main {
+          width: 92%;
+        }
+        header {
+          height: 77px;
+        }
+        nav {
+          gap: 17px;
+        }
+        .progress > .soft {
+          display: none;
+        }
+        .levels {
+          gap: 20px;
+        }
+        .matrix {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          max-width: 650px;
+          margin: auto;
+        }
+        .headline {
+          align-items: center;
+          flex-direction: column;
+          text-align: center;
+          gap: 10px;
+        }
+        .headline p {
+          max-width: 450px;
+        }
+        .step {
+          display: block;
+        }
+        .step .ico {
+          margin-bottom: 10px;
+        }
+        .finish {
+          grid-template-columns: 41% 1fr;
+          gap: 6%;
+        }
+        .hero {
+          min-height: 495px;
+        }
+        .hero h1 {
+          margin: 15px 0 20px;
+        }
+        .hero p {
+          max-width: 91%;
+        }
+        .hero .actions {
+          gap: 15px;
+          margin-top: 23px;
+        }
+      }
+      @media (max-width: 740px) {
+        header,
+        main {
+          width: 90%;
+        }
+        header {
+          height: 70px;
+        }
+        .logo {
+          font-size: 21px;
+          gap: 4px;
+        }
+        .logo svg {
+          width: 32px;
+        }
+        .project,
+        nav {
+          display: none;
+        }
+        header > .row {
+          gap: 5px;
+        }
+        .lang {
+          font-size: 12px;
+        }
+        .lang svg {
+          display: none;
+        }
+        .btn.sm {
+          padding: 8px 12px;
+          min-height: 36px;
+          font-size: 13px;
+          gap: 6px;
+        }
+        .hero {
+          display: flex;
+          flex-direction: column;
+          padding: 33px 0 18px;
+          align-items: stretch;
+          text-align: center;
+        }
+        .hero h1,
+        html[lang='ru'] .hero h1 {
+          font-size: clamp(46px, 11.9vw, 78px);
+          margin: 15px 0;
+        }
+        .hero h1 br {
+          display: none;
+        }
+        .hero p {
+          font-size: 16px;
+          max-width: 400px;
+          margin: auto;
+        }
+        .hero .actions {
+          justify-content: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+        .deck {
+          width: min(100%, 460px);
+          margin: 16px auto 0;
+        }
+        .deck .sticker {
+          font-size: 22px;
+        }
+        .sketch {
+          width: 13%;
+        }
+        .step {
+          display: flex;
+          gap: 15px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          padding-top: 26px;
+        }
+        .stamp {
+          font-size: 10px;
+        }
+        .hero .txtbtn {
+          font-size: 13px;
+          gap: 6px;
+        }
+        .hero .btn.big {
+          font-size: 14px;
+          min-height: 47px;
+          padding: 10px 17px;
+          gap: 8px;
+        }
+        .reveal {
+          padding-top: 25px;
+        }
+        .headline {
+          margin-bottom: 21px;
+        }
+        .headline h1 {
+          font-size: 35px;
+        }
+        .headline p {
+          font-size: 14px;
+        }
+        .votes .vote {
+          font-size: 12px;
+          padding: 9px 6px;
+          gap: 5px;
+        }
+        .vote svg {
+          display: none;
+        }
+        .voteRow {
+          padding-block: 14px;
+        }
+        .decision {
+          padding: 4px 14px 16px;
+        }
+        .voteRow h3 {
+          font-size: 16px;
+        }
+        .notice {
+          font-size: 12px;
+        }
+        .hands {
+          gap: 10px;
+        }
+        .hand .row {
+          font-size: 13px;
+          gap: 6px;
+        }
+        .avatar {
+          width: 25px;
+          font-size: 11px;
+        }
+        .progress {
+          justify-content: center;
+        }
+        .progress > .row {
+          display: none;
+        }
+        .levels {
+          gap: 10px;
+          font-size: 11px;
+        }
+        .levels span {
+          gap: 5px;
+        }
+        .levels b {
+          width: 22px;
+          font-size: 10px;
+        }
+        .game h1 {
+          font-size: 31px;
+          margin: 27px 0 24px;
+        }
+        .sides {
+          gap: 10px;
+        }
+        .option {
+          width: calc(50% - 5px);
+          border-radius: 13px;
+          padding: 5px;
+        }
+        .option .poster {
+          border-radius: 8px;
+        }
+        .round {
+          display: none;
+        }
+        .option .row {
+          font-size: 12px;
+          gap: 6px;
+        }
+        .option .split {
+          margin: 10px 2px 4px;
+        }
+        .key {
+          width: 20px;
+          font-size: 10px;
+          border-radius: 6px;
+        }
+        .controls {
+          max-width: 100%;
+        }
+        .controls .txtbtn,
+        .controls .soft {
+          font-size: 12px;
+        }
+        .finish {
+          display: flex;
+          flex-direction: column;
+          gap: 36px;
+          margin: 35px 0;
+        }
+        .art {
+          width: min(68%, 350px);
+        }
+        .finish h1 {
+          font-size: 49px;
+        }
+        .finish p {
+          font-size: 16px;
+        }
+        .endactions {
+          gap: 10px;
+        }
+        .endactions .btn {
+          font-size: 14px;
+          padding: 11px 15px;
+        }
+        .retry {
+          flex-wrap: wrap;
+        }
+        .handoff {
+          margin: 8vh auto;
+        }
+      }
+      @media print {
+        header,
+        .endactions {
+          display: none;
+        }
+        body {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        .finish {
+          display: grid;
+          gap: 5%;
+          grid-template-columns: 45% 50%;
+          margin: 5% auto;
+        }
+        .art {
+          width: 100%;
+          transform: none;
+        }
+        .finish h1 {
+          font-size: 36px;
+        }
+        .outputlist .split {
+          font-size: 12px;
+        }
+      }
+      .exchange {
+        margin-top: 19px;
+        color: var(--violet);
+        font-size: 14px;
+        border-bottom: 1px solid #cfc6f8;
+        padding-bottom: 3px;
+      }
+      .exchange svg {
+        width: 16px;
+      }
+      .tagcode {
+        padding: 12px 18px;
+        margin-bottom: 17px;
+        background: var(--a);
+        color: #522cbd;
+        border-radius: 14px;
+      }
+      .tagcode strong {
+        font-size: 23px;
+        letter-spacing: 0.04em;
+        user-select: all;
+      }
+      .game h1,
+      .headline h1,
+      .finish p,
+      .project {
+        overflow-wrap: anywhere;
+      }
+      .levels b svg {
+        width: 13px;
+        height: 13px;
+      }
+      @media (max-width: 740px) {
+        .progress {
+          align-items: center;
+          flex-direction: column;
+          gap: 16px;
+          margin: 18px 0;
+        }
+        .progress > .row:first-child {
+          display: flex;
+          font-size: 13px;
+        }
+        .game h1 {
+          margin-top: 20px;
+        }
+        .notice + .exchange {
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 370px) {
+        .option .row {
+          font-size: 10px;
+        }
+        .option .key {
+          width: 17px;
+        }
+        .levels {
+          gap: 6px;
+          font-size: 10px;
+        }
+        .votes .vote {
+          font-size: 11px;
+          overflow-wrap: anywhere;
+        }
+        .decision {
+          padding-inline: 10px;
+        }
+        .vote .avatar {
+          width: 19px;
+          font-size: 10px;
+        }
+      }
+      @media (hover: none) {
+        .option:hover {
+          outline: none;
+        }
+        .option:hover .round {
+          background: white;
+          color: var(--ink);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="bar"></header>
+    <main id="content"></main>
+    <dialog id="popup"></dialog>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const bar = $('bar'),
+        content = $('content'),
+        popup = $('popup')
+      let friend = false
+      let ru = location.hash === '#ru',
+        page = 'home',
+        duo = false,
+        turn = 0,
+        ballots = [[], []],
+        final = [],
+        img = 'assets/pulse.png',
+        brand = 'Pulse',
+        word = ''
+      const t = (en, rus) => (ru ? rus : en)
+      const phrase = () => word || t('bold', 'смело')
+      const clean = (s) =>
+        s
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#39;')
+      const xyz = Array.from({ length: 40 }, (_, i) =>
+        [
+          50 + Math.cos((i * Math.PI) / 20) * (i % 2 ? 42 : 50),
+          50 + Math.sin((i * Math.PI) / 20) * (i % 2 ? 42 : 50)
+        ]
+          .map((n) => n.toFixed(2) + '%')
+          .join(' ')
+      ).join(',')
+      document.body.style.setProperty('--teeth', xyz)
+      const arrow =
+          '<svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>',
+        back =
+          '<svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>',
+        check =
+          '<svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg>',
+        close =
+          '<svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>'
+      const symbol = `<svg viewBox="0 0 48 40" fill="none"><path d="M3 11Q3 3 12 3h8q10 0 10 11v12H15L5 34V23q-2-2-2-5Z" fill="#7b52ff"/><path d="M45 28q0 8-9 8h-8Q18 36 18 25V13h15l10-8v11q2 2 2 5Z" fill="#241b35"/><path d="M18 13h12v13H18Z" fill="#d3fe79"/></svg>`
+      const wave = `<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 11v4m6-8v11m6-15v18m6-14v11m6-8v4"/></svg>`
+      const rings = `<svg class="ring" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".8">${Array.from({ length: 29 }, (_, i) => `<ellipse cx="200" cy="200" rx="200" ry="${65 + 4 * i}" transform="rotate(${i * 5} 200 200)"/>`).join('')}</svg>`
+      const poster = (v) =>
+        `<div class="poster ${v[0] == 1 ? 'night' : ''} ${v[1] == 1 ? 'strong' : ''} ${v[2] == 1 ? 'close' : ''}">${rings}<div class="ptop"><strong>${wave}${clean(brand)}</strong><span>STEREO　/　01</span></div><div class="print-title">Go loud.</div><img src="${img}" alt="" draggable="false"><div class="pbot"><span>FREQUENCY SERIES</span><span class="barcode"></span></div></div>`
+      const ct = (key, title, style = 'btn', end = '') =>
+        `<button type="button" class="${style}" data-do="${key}">${title}${end}</button>`
+      function header() {
+        const home = page === 'home'
+        bar.innerHTML =
+          ct('home', symbol + 'BriefDuet', 'logo') +
+          (home
+            ? `<nav>${ct('about', t('How it works', 'Как это работает'), '')}${ct('price', t('Pricing', 'Тарифы'), '')}</nav>`
+            : `<div class="project">${wave}${clean(brand)} <span> / </span> ${t('Launch campaign', 'Запуск рекламы')}</div>`) +
+          `<div class="row">${ct('lang', '<svg class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg> ' + t('RU', 'EN'), 'lang')}${home ? ct('create', t('New duet', 'Создать'), 'btn sm', '<svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>') : ct('reset', t('Restart', 'Сначала'), 'btn light sm', '<svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>')}</div>`
+      }
+      function home() {
+        const steps = [
+          [
+            '<svg class="lucide lucide-text-quote" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 5H3" /> <path d="M21 12H8" /> <path d="M21 19H8" /> <path d="M3 12v7" /> </svg>',
+            t('Spot the vague word', 'Найдите спорное слово'),
+            t(
+              'Start with a phrase your client used in the brief.',
+              'Возьмите фразу, которую клиент использовал в брифе.'
+            )
+          ],
+          [
+            '<svg class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>',
+            t('Pick in private', 'Выберите по отдельности'),
+            t(
+              'Compare three pairs. One design choice changes at a time.',
+              'В трёх парах меняется по одному решению.'
+            )
+          ],
+          [
+            '<svg class="lucide lucide-combine" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /> <path d="M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /> <path d="m7 15 3 3" /> <path d="m7 21 3-3H5a2 2 0 0 1-2-2v-2" /> <rect x="14" y="14" width="7" height="7" rx="1" /> <rect x="3" y="3" width="7" height="7" rx="1" /> </svg>',
+            t('Meet in the middle', 'Соберите общий вариант'),
+            t(
+              'Reveal the differences and build one shared direction.',
+              'Обсудите расхождения и зафиксируйте решения.'
+            )
+          ]
+        ]
+        return `<div class="hero"><div>
+  <div class="stamp purple"><svg class="lucide lucide-move-horizontal" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" /> </svg> ${t('A visual brief for two', 'Визуальный бриф для двоих')}</div>
+  <h1>${t('You both <br>said ', 'Оба сказали <br>')}<em>${t('‘bold’.', '«смело».')}</em></h1>
+  <p>${t('See what your client actually means. Compare two takes on the same product before the first round of design.', 'А представили одно и то же? Сравните два взгляда на один товар до первого раунда правок.')}</p>
+  <div class="row actions">${ct('solo', t('Try the demo', 'Попробовать'), 'btn big hot', arrow)}${ct('duo', '<svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg> ' + t('Play together', 'Сыграть вдвоём'), 'txtbtn')}</div></div>
+  <div class="deck" aria-hidden="true"><div class="pack">${poster([0, 1, 0])}</div><div class="pack">${poster([1, 0, 0])}</div><div class="sticker">vs</div>
+  <svg class="sketch" viewBox="0 0 120 72" fill="none" stroke="#26232b" stroke-width="3.7" stroke-linecap="round"><path d="M7 5q18 51 75 32Q112 26 98 14 74 3 74 35q0 21 25 30m-14-1 15 2-3-16"/></svg>
+  <svg class="swish" viewBox="0 0 130 55"><path d="m17 17-10 21m27-20-1 25m20-30 12 22" fill="none" stroke="#683cf5" stroke-linecap="round" stroke-width="5"/></svg></div></div>
+  <div class="steps">${steps.map(([ico, head, body]) => `<div class="step"><span class="ico">${ico}</span><div><h3>${head}</h3><p>${body}</p></div></div>`).join('')}</div>`
+      }
+      function render() {
+        document.documentElement.lang = t('en', 'ru')
+        header()
+        content.innerHTML = { home, play, reveal, handoff, output }[page]()
+        window.scrollTo(0, 0)
+      }
+      const axes = () => [
+        t('Background', 'Фон'),
+        t('Typography', 'Шрифт'),
+        t('Framing', 'Кадрирование')
+      ]
+      const labels = () => [
+        [t('Blush pink', 'Светло-розовый'), t('Deep violet', 'Фиолетовый')],
+        [t('Italic serif', 'Курсив с засечками'), t('Heavy caps', 'Жирный гротеск')],
+        [t('Full product', 'Товар целиком'), t('Tight crop', 'Крупный план')]
+      ]
+      const who = () => [
+        friend ? t('You', 'Вы') : t('Designer', 'Дизайнер'),
+        friend
+          ? t('Partner', 'Партнёр')
+          : t(duo ? 'Client' : 'Demo client', duo ? 'Клиент' : 'Демо-клиент')
+      ]
+      const tally = () =>
+        [0, 1, 2].filter((k) => ballots[0][k] === ballots[1][k] && ballots[0][k] !== 2).length
+      const label = (j, v) => (v === 2 ? t('Neither', 'Ни один') : labels()[j][v])
+      function play() {
+        const n = ballots[turn].length
+        const lead = [
+          t('Which background feels', 'Какой фон для вас'),
+          t('Which type feels', 'Какой шрифт для вас'),
+          t('Which crop feels', 'Какой кадр для вас')
+        ][n]
+        const v = [1, 1, 0]
+        return `<div class="game">
+  <div class="split progress"><div class="row"><span class="avatar who${turn}">${turn === 0 ? 'D' : 'C'}</span>${who()[turn]}</div>
+  <div class="levels">${axes()
+    .map(
+      (x, j) =>
+        `<span class="${j === n ? 'selected' : j < n ? 'complete' : ''}"><b>${j < n ? check : '0' + (j + 1)}</b>${x}</span>`
+    )
+    .join('')}</div>
+  <div class="row soft"><svg class="lucide lucide-eye-off" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /> </svg> ${t('Private picks', 'Скрытый выбор')}</div></div>
+  <h1>${lead} <em>“${clean(phrase())}”?</em></h1>
+  <div class="sides">${[0, 1]
+    .map((i) => {
+      const pick = turn === 1 ? 1 - i : i
+      v[n] = pick
+      return ct(
+        'vote' + pick,
+        poster(v) +
+          `<div class="split"><div class="row"><span class="key">${i === 0 ? 'A' : 'B'}</span> ${label(n, pick)}</div><span class="round">${arrow}</span></div>`,
+        'option'
+      )
+    })
+    .join('')}</div>
+  <div class="controls">${n ? ct('prev', back + t('Back', 'Назад'), 'txtbtn') : '<span></span>'}${ct('vote2', t('Neither fits', 'Оба мимо'), 'txtbtn')}<span class="soft">0${n + 1} / 03</span></div>
+  </div>`
+      }
+      function handoff() {
+        return `<div class="handoff"><div class="pass"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></div><h1>${t('Over to the client.', 'Ход клиента.')}</h1><p>${t('Pass the device. The designer’s choices stay hidden on screen until you’ve both finished.', 'Передайте устройство клиенту. Первый выбор появится на экране после ответов обоих участников.')}</p>${ct('second', t('Start my turn', 'Начать'), 'btn hot big', arrow)}</div>`
+      }
+      function pill(s, c = '') {
+        return `<span class="pill ${c}">${s}</span>`
+      }
+      function reveal() {
+        const count = tally()
+        const hands = ballots
+          .map(
+            (v, i) =>
+              `<div class="hand">${v.includes(2) ? `<div class="missing"><div><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg><br>${t('One choice needs a new option.', 'По одной из пар нужен новый вариант.')}</div></div>` : poster(v)}<div class="row"><span class="avatar who${i}">${friend ? (i ? '2' : '1') : i ? 'C' : 'D'}</span>${who()[i]}</div></div>`
+          )
+          .join('')
+        const allGood = final.every((v) => v !== null)
+        const canMerge = ballots.every((a) => !a.includes(2))
+        const rows = axes()
+          .map((a, j) => {
+            const [x, y] = ballots.map((v) => v[j])
+            const match = x === y && x !== 2
+            const done = final[j] !== null
+            return `<div class="voteRow"><div class="split"><h3>${a}</h3>${pill(match ? check + t('Match', 'Совпало') : done ? check + t('Resolved', 'Решено') : t('Discuss', 'Обсудить'), done ? 'good' : 'debate')}</div>
+    <div class="votes">${[x, y].map((v, i) => `<button class="vote ${final[j] === v && !match ? 'chosen' : ''}" ${match || v === 2 ? 'disabled' : ''} data-do="pick${j}${v}"><span class="avatar who${i}">${friend ? (i ? '2' : '1') : i ? 'C' : 'D'}</span>${label(j, v)}${match ? '' : final[j] === v ? check : ''}</button>`).join('')}</div></div>`
+          })
+          .join('')
+        return `<div class="reveal"><div class="split headline"><div><div class="stamp purple"><svg class="lucide lucide-split" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 3h5v5" /> <path d="M8 3H3v5" /> <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /> <path d="m15 9 6-6" /> </svg> ${t('Your reveal', 'Сравнение')}　/　“${clean(phrase())}”</div>
+  <h1>${t('You agreed on ', 'Совпало ')}<em>${count} ${t('of', 'из')} 3.</em></h1></div>
+  <p>${t('Both of you saw the same brief. Pick a shared direction for each difference together.', 'Один бриф, два взгляда. Обсудите каждое расхождение и выберите общий вариант.')}</p></div>
+  <div class="matrix"><div><div class="hands">${hands}</div>
+  <div class="notice"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> ${friend ? t('Compared using a partner’s code.', 'Сравнение по коду партнёра.') : duo ? t('Both sets of choices were made on this device.', 'Оба участника ответили на этом устройстве.') : t('Your choices are compared with a preset demo client.', 'Для сравнения использованы заданные ответы демо-клиента.')}</div>${duo ? '' : ct('exchange', t('Compare with a friend', 'Сравнить с другом'), 'exchange', '<svg class="lucide lucide-arrow-left-right" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /> </svg>')}</div>
+  <div class="decision">${rows}
+  <div class="decisionFooter"><p class="soft">${allGood ? t('Review the combined poster before you approve it.', 'Проверьте, как решения выглядят вместе.') : t('Tap a choice above to resolve each split.', 'Нажмите на вариант в каждой спорной паре.')}</p>
+  ${ct('compose', t('Review poster', 'Проверить макет'), 'btn hot', arrow).replace('<button', '<button ' + (allGood ? '' : 'disabled'))}</div></div>
+  </div>
+  ${canMerge ? '' : `<div class="split retry"><span>${t('Neither fits? Keep the open question in your notes or replay the round.', 'Выбрали «Оба мимо»? Сохраните спорные вопросы или пройдите тест заново.')}</span>${ct('notes', t('Save notes', 'Сохранить'), 'btn light', '<svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>')}</div>`}</div>`
+      }
+      function output() {
+        return `<div class="finish"><div class="art">${poster(final)}</div><div>
+  <div class="stamp purple"><svg class="lucide lucide-combine" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /> <path d="M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" /> <path d="m7 15 3 3" /> <path d="m7 21 3-3H5a2 2 0 0 1-2-2v-2" /> <rect x="14" y="14" width="7" height="7" rx="1" /> <rect x="3" y="3" width="7" height="7" rx="1" /> </svg> ${t('Combined direction', 'Итоговый вариант')}</div>
+  <h1>${t('One shared', 'Общий')}<br><em>${t('direction.', 'макет.')}</em></h1>
+  <p>${t('Look at the choices together. Does this feel like', 'Посмотрите на результат вместе. Это и есть')} “${clean(phrase())}”?</p>
+  <div class="outputlist">${axes()
+    .map((x, j) => `<div class="split"><span>${x}</span><b>${label(j, final[j])}</b></div>`)
+    .join('')}</div>
+  <div class="row endactions">${ct('adjust', back + t('Adjust', 'Изменить'), 'btn light')}${ct('save', t('Save brief', 'Скачать бриф'), 'btn hot', '<svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>')}${ct('print', '<svg class="lucide lucide-printer" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg> ' + t('Print', 'Печать'), 'txtbtn')}</div>
+  <div class="notice"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg> ${duo || friend ? t('A discussion record. Approval stays with your team.', 'Итоги обсуждения. Финальное решение принимает команда.') : t('Demo choices. No client approval recorded.', 'Демо-ответы. Согласование с клиентом потребуется отдельно.')}</div></div></div>`
+      }
+      function show(title, body) {
+        popup.innerHTML = `<div class="split"><h2>${title}</h2><button class="txtbtn" data-do="close" aria-label="${t('Close', 'Закрыть')}">${close}</button></div>${body}`
+        if (!popup.open) popup.showModal()
+      }
+      function start(pair) {
+        friend = false
+        duo = pair
+        turn = 0
+        ballots = [[], duo ? [] : [1, 0, 0]]
+        final = []
+        page = 'play'
+        popup.close()
+        render()
+      }
+      function choose(v) {
+        if (page !== 'play') return
+        ballots[turn].push(v)
+        if (ballots[turn].length === 3) {
+          if (duo && turn === 0) page = 'handoff'
+          else {
+            final = ballots[0].map((x, i) => (x !== 2 && x === ballots[1][i] ? x : null))
+            page = 'reveal'
+          }
+        }
+        render()
+      }
+      function download() {
+        const lines = axes().map(
+          (s, i) =>
+            `${s} · ${who()[0]} — ${label(i, ballots[0][i])} / ${who()[1]} — ${label(i, ballots[1][i])} → ${final[i] === null ? t('Open', 'Открыто') : label(i, final[i])}`
+        )
+        const text = [
+          'BriefDuet · ' + brand,
+          '“' + phrase() + '”',
+          '',
+          ...lines,
+          '',
+          t(
+            'Local concept. No formal approval recorded.',
+            'Локальный пример. Формальное утверждение не проводилось.'
+          )
+        ].join('\n')
+        const url = URL.createObjectURL(
+          new Blob(['\ufeff', text], { type: 'text/plain;charset=utf-8' })
+        )
+        const a = document.createElement('a')
+        a.href = url
+        a.download = 'BriefDuet.txt'
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(url), 2500)
+      }
+      function create() {
+        show(
+          t('New duet', 'Новый дуэт'),
+          `<p>${t('Test your own product in the Go loud. poster template. Two people, one device.', 'Попробуйте свой товар в шаблоне Go loud. Два участника на одном устройстве.')}</p>
+  <label>${t('Brand', 'Бренд')}<input id="name" maxlength="12" value="Pulse"></label>
+  <label>${t('One word from your brief', 'Слово из вашего брифа')}<input id="mood" maxlength="16" value="${t('bold', 'смело')}"></label>
+  <label>${t('Product cutout (optional)', 'Фото товара (необязательно)')}<input type="file" accept="image/png,image/webp" id="pic"></label>
+  <p class="soft">${t('Transparent PNG or WebP, up to 4 MB. Your files stay in this tab. The three comparisons are fixed in this demo.', 'Прозрачный PNG или WebP до 4 МБ. Файл останется в этой вкладке. Три сравнения в демо заданы заранее.')}</p>
+  <div id="err" role="alert"></div>${ct('launch', t('Start with designer', 'Начать с дизайнера'), 'btn hot', arrow)}`
+        )
+      }
+      async function launch() {
+        const f = $('pic').files[0]
+        const btn = popup.querySelector('[data-do="launch"]')
+        btn.disabled = true
+        let nextImg = stock
+        if (f) {
+          try {
+            if (!['image/png', 'image/webp'].includes(f.type) || f.size > 4194304) throw Error()
+            nextImg = URL.createObjectURL(f)
+            const photo = new Image()
+            photo.src = nextImg
+            await photo.decode()
+            if (photo.naturalWidth * photo.naturalHeight > 20000000) throw Error()
+          } catch {
+            if (nextImg !== stock) URL.revokeObjectURL(nextImg)
+            if (btn.isConnected) {
+              $('err').textContent = t(
+                'Choose a PNG or WebP up to 4 MB and 20 MP.',
+                'Выберите PNG или WebP до 4 МБ и 20 Мп.'
+              )
+              btn.disabled = false
+            }
+            return
+          }
+        }
+        if (!popup.open || !btn.isConnected) {
+          if (nextImg !== stock) URL.revokeObjectURL(nextImg)
+          return
+        }
+        img = nextImg
+        brand = $('name').value.trim() || 'Pulse'
+        word = $('mood').value.trim()
+        start(true)
+      }
+      function restart() {
+        if (img !== stock) URL.revokeObjectURL(img)
+        img = stock
+        word = ''
+        brand = 'Pulse'
+        page = 'home'
+        turn = 0
+        ballots = [[], []]
+        final = []
+        popup.close()
+        render()
+      }
+      function shareCode() {
+        const num = ballots[0].reduce((acc, x) => acc * 3 + x, 0)
+        return 'P-' + (317 + num * 13)
+      }
+      function exchange() {
+        show(
+          t('Compare with a friend', 'Сравнить с другом'),
+          `<p>${t('Both play the Pulse demo separately. Exchange codes here after picking. No server or registration.', 'Пройдите демо Pulse по отдельности. Когда оба закончите, обменяйтесь кодами на этом экране. Сервер и регистрация не нужны.')}</p><div class="split tagcode"><b>${t('Your code', 'Ваш код')}</b><strong>${shareCode()}</strong></div>
+  <label>${t('Their code', 'Код партнёра')}<input id="challenge" maxlength="7" placeholder="P-000" autocomplete="off"></label><div id="err" role="alert"></div>
+  <p class="soft">${t('For this sample only. Each code represents three choices and can be read by anyone. Previous joint decisions will reset.', 'Только для демо Pulse. Код раскрывает три ответа любому получателю. Общие решения будут сброшены.')}</p>
+  ${ct('compare', t('See our differences', 'Сравнить ответы'), 'btn hot', arrow)}`
+        )
+      }
+      function act(k) {
+        if (k === 'exchange') return exchange()
+        if (k === 'compare') {
+          const text = $('challenge')
+            .value.toUpperCase()
+            .trim()
+            .replace(/^[PР]-?/, '')
+          const n = (Number(text) - 317) / 13
+          if (!/^\d{3}$/.test(text) || !Number.isInteger(n) || n < 0 || n > 26) {
+            $('err').textContent = t('This is not a Pulse code.', 'Неверный код Pulse.')
+            return
+          }
+          friend = true
+          ballots[1] = [Math.floor(n / 9), Math.floor(n / 3) % 3, n % 3]
+          final = ballots[0].map((x, i) => (x !== 2 && x === ballots[1][i] ? x : null))
+          popup.close()
+        }
+        if (k === 'close') return popup.close()
+        if (k === 'create') return create()
+        if (k === 'launch') return launch()
+        if (k === 'price')
+          return show(
+            t('Pilot pricing', 'Цена пилота'),
+            `<p>${t('Proposed pricing for studios. Guests always join free. This prototype collects no payments.', 'Гипотеза для студий. Клиент участвует бесплатно. Платежи в прототипе отключены.')}</p>
+  <div class="outputlist"><div class="split"><span>${t('Local demo', 'Локальное демо')}</span><b>$0</b></div><div class="split"><span>${t('One client brief', 'Один бриф')}</span><b>$9</b></div><div class="split"><span>${t('8 briefs per month', '8 брифов в месяц')}</span><b>$39</b></div></div>${ct('solo', t('Try the demo', 'Попробовать'), 'btn hot', arrow)}`
+          )
+        if (k === 'about')
+          return show(
+            t('One change at a time', 'По одному изменению'),
+            `<p>${t('Choose a background, a type style and a crop in separate rounds. The demo client has preset picks. In two-player mode, pass your device without showing your choices. Resolve your differences, inspect the combined layout and save the decisions.', 'Выберите фон, шрифт и кадрирование в трёх раундах. В демо ответы клиента заданы заранее. Вдвоём передайте устройство, скрыв свой выбор. Обсудите разногласия, проверьте общий макет и сохраните решения.')}</p>${ct('duo', t('Play together', 'Сыграть вдвоём'), 'btn hot', arrow)}`
+          )
+        if (k === 'duo' || k === 'solo') return start(k === 'duo')
+        if (k === 'home' || k === 'reset')
+          return page === 'home'
+            ? restart()
+            : show(
+                t('Start over?', 'Начать сначала?'),
+                `<p>${t('Current choices will be cleared.', 'Текущие ответы будут удалены.')}</p>${ct('clear', t('Start over', 'Начать сначала'), 'btn hot')}`
+              )
+        if (k === 'clear') return restart()
+        if (k === 'lang') ru = !ru
+        if (k === 'second') {
+          turn = 1
+          page = 'play'
+        }
+        if (k.startsWith('vote')) return choose(Number(k[4]))
+        if (k === 'prev') ballots[turn].pop()
+        if (k.startsWith('pick')) final[Number(k[4])] = Number(k[5])
+        if (k === 'compose' && final.length === 3 && final.every((v) => v !== null)) page = 'output'
+        if (k === 'adjust') page = 'reveal'
+        if (k === 'print') return window.print()
+        if (k === 'save' || k === 'notes') return download()
+        render()
+      }
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-do]')
+        if (b && !b.disabled) act(b.dataset.do)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (page !== 'play' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || popup.open) return
+        if (['KeyA', 'KeyB'].includes(e.code)) choose((e.code === 'KeyA' ? 0 : 1) ^ turn)
+      })
+      const stock = img
+      render()
+    </script>
+  </body>
+</html>
